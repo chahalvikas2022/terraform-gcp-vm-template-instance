@@ -1,26 +1,23 @@
 # 🏗️ Terraform-google-template-instance
 # Terraform Google Cloud Template-instance Module
 
-[![OpsStation](https://img.shields.io/badge/Made%20by-OpsStation-blue?style=flat-square&logo=terraform)](https://www.opsstation.com)
+[![Vikas](https://img.shields.io/badge/Made%20by-vikas-blue?style=flat-square&logo=terraform)]
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Terraform](https://img.shields.io/badge/Terraform-1.13%2B-purple.svg?logo=terraform)](#)
-[![CI](https://github.com/OpsStation/terraform-gcp-vm-template-instance/actions/workflows/ci.yml/badge.svg)](https://github.com/OpsStation/terraform-gcp-vm-template-instance/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/release/opsstation/terraform-gcp-vm-template-instance.svg)](https://github.com/opsstation/terraform-gcp-vm-template-instance/releases/latest)
+[![CI](https://github.com/chahalvikas2022/terraform-gcp-vm-template-instance/actions/workflows/ci.yml/badge.svg)](https://github.com/chahalvikas2022/terraform-gcp-vm-template-instance/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/release/chahalvikas2022/terraform-gcp-vm-template-instance.svg)](https://github.com/chahalvikas2022/terraform-gcp-vm-template-instance/releases/latest)
 
-> 🌩️ **A production-grade, reusable GCP Subnet module by [OpsStation](https://www.opsstation.com)**
+> 🌩️ **A production-grade, reusable GCP Subnet module by [vikas]**
 > Designed for reliability, performance, and security — following GCP networking best practices.
 ---
 
-## 🏢 About OpsStation
+## 🏢 About Vikas
 
-**OpsStation** delivers **Cloud & DevOps excellence** for modern teams:
+**vikas** delivers **Cloud & DevOps excellence** for modern teams:
 - 🚀 **Infrastructure Automation** with Terraform, Ansible & Kubernetes
 - 💰 **Cost Optimization** via scaling & right-sizing
 - 🛡️ **Security & Compliance** baked into CI/CD pipelines
 - ⚙️ **Fully Managed Operations** across GCP, Azure, and AWS
-
-> 💡 Need enterprise-grade DevOps automation?
-> 👉 Visit [**www.opsstation.com**](https://www.opsstation.com) or email **hello@opsstation.com**
 
 ---
 
@@ -28,7 +25,7 @@
 
 ✅ Creates highly configurable GCE Instance Templates with full control over machine type, disks, network, labels, and metadata
 
-✅ Supports **custom labels** using [OpsStation multicloud module](https://registry.terraform.io/modules/opsstation/labels/multicloud/latest)
+✅ Supports **custom labels** using [Vikas multicloud module](https://registry.terraform.io/modules/chahalvikas2022/labels/multicloud/latest)
 
 ✅ Fully dynamic boot disk + additional disk support (persistent disks, local SSDs, KMS encryption)
 
@@ -57,8 +54,7 @@
 
 ```hcl
   module "simple_template" {
-  source               = "opsstation/template-instance/gcp"
-  version              = "1.0.1"
+  source               = "https://github.com/chahalvikas2022/terraform-gcp-vm-template-instance.git"
   name                 = "dev"
   environment          = "test"
   stack_type           = "IPV4_ONLY"
@@ -84,8 +80,7 @@
 
 ```hcl
   module "instance_template" {
-  source            = "opsstation/template-instance/gcp"
-  version           = "1.0.1"
+  source            = "https://github.com/chahalvikas2022/terraform-gcp-vm-template-instance.git"
   name              = "alias-ip-range"
   environment       = "test"
   instance_template = true
@@ -107,8 +102,7 @@
 
 ```hcl
   module "instance_template" {
-  source            = "opsstation/template-instance/gcp"
-  version           = "1.0.1"
+  source            = "https://github.com/chahalvikas2022/terraform-gcp-vm-template-instance.git"
   name              = "additional-disks"
   environment       = "test"
   subnetwork        = module.subnet.subnet_self_link_public
